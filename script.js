@@ -14,3 +14,24 @@ $('#generateButton').addEventListener('click',()=>{const prompt=promptInput.valu
 function renderHistory(){const items=readHistory();const list=$('#historyList');if(!items.length){list.innerHTML='<div class="empty-state"><div class="empty-icon">◷</div><strong>No history yet</strong><p>Your prompts will appear here after you use Generate.</p></div>';return}list.innerHTML='';items.forEach(item=>{const card=document.createElement('article');card.className='history-item';const p=document.createElement('p');p.textContent=item.prompt;const small=document.createElement('small');small.textContent=new Date(item.createdAt).toLocaleString();card.append(p,small);list.appendChild(card)})}
 $$('.store-tab').forEach(btn=>btn.addEventListener('click',()=>{$$('.store-tab').forEach(x=>x.classList.toggle('active',x===btn));$('#galleryList').classList.toggle('hidden',btn.dataset.storetab!=='images');$('#historyList').classList.toggle('hidden',btn.dataset.storetab!=='history')}));
 renderHistory();
+
+// Download is shown only when a real generated image is present in Preview.
+const downloadButton = $('#downloadButton');
+downloadButton.addEventListener('click',()=>{
+  const image = $('#previewCanvas img');
+  if(!image || !image.src){
+    toast('ডাউনলোড করার মতো কোনো ছবি এখনো নেই।');
+    return;
+  }
+  const link = document.createElement('a');
+  link.href = image.src;
+  link.download = 'SOUNDORA-image.png';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+});
+const previewObserver = new MutationObserver(()=>{
+  const image = $('#previewCanvas img');
+  downloadButton.hidden = !(image && image.src);
+});
+previewObserver.observe($('#previewCanvas'),{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
