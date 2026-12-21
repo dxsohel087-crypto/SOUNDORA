@@ -1,0 +1,25 @@
+project_name: SOUNDORA
+model:
+  architecture: SOUNDORADiffusion
+  initialization: random
+  pretrained_weights: false
+  image_size: 64
+  image_channels: 3
+  base_channels: 64
+  condition_dim: 256
+  caption_encoding: utf8_bytes
+  max_caption_bytes: 128
+diffusion:
+  timesteps: 300
+  beta_start: 0.0001
+  beta_end: 0.02
+training:
+  epochs: 10
+  batch_size: 8
+  learning_rate: 0.0002
+  optimizer: AdamW
+dataset:
+  train_directory: dataset/train
+  validation_directory: dataset/validation
+  allowed_image_formats: [png, jpg, jpeg, webp]
+  caption_format: same_filename_txt_utf8
