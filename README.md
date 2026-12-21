@@ -17,3 +17,7 @@ The Generate button currently validates and saves the prompt to local history. I
 Open `index.html` in a modern browser or publish the repository with GitHub Pages.
 
 No external AI API or pretrained model is connected.
+
+
+## Image downloads
+When a real generated image is displayed in Preview, the Download button becomes available. It stays hidden when no image is present. The app does not create placeholder images or pretend generation is active.
