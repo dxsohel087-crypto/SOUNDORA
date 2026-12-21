@@ -1,54 +1,77 @@
 <!doctype html>
-<html lang="bn">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#100b20">
-  <meta name="description" content="SOUNDORA — একটি আধুনিক বাংলা Voice Studio। Human ও Cartoon voice বেছে নিয়ে আপনার লেখা শুনুন।">
-  <title>SOUNDORA — Voice Magic Studio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="SOUNDORA — Create images from your imagination.">
+<title>SOUNDORA — Text to Image</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<div class="app-shell">
   <header class="topbar">
-    <a class="brand" href="#" aria-label="SOUNDORA home"><span class="brand-mark">S</span><span>SOUND<span class="brand-accent">ORA</span><small>VOICE MAGIC STUDIO</small></span></a>
-    <div class="top-actions"><span class="status-dot"></span><span class="status-label">VOICE STUDIO</span><button class="icon-button" id="themeHint" aria-label="Studio information" title="About SOUNDORA">✦</button></div>
+    <button class="icon-btn menu-trigger" id="menuButton" aria-label="Open Store menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <a class="brand" href="#" id="brandHome" aria-label="SOUNDORA Home">SOUND<span>ORA</span></a>
+    <div class="top-spacer"></div>
   </header>
 
-  <main class="shell">
-    <section class="hero">
-      <div class="eyebrow"><span></span> YOUR VOICE. YOUR CREATION.</div>
-      <h1>Give your words<br><span>a voice.</span></h1>
-      <p>লেখাকে কণ্ঠে রূপ দিন। আপাতত একটি নির্বাচিত কণ্ঠ ব্যবহার করুন।</p>
-      <div class="hero-pills"><span>✦ Human Voice</span><span>◉ বাংলা সাপোর্ট</span></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head"><strong>SOUNDORA</strong><button class="icon-btn close-btn" id="closeDrawer" aria-label="Close menu">×</button></div>
+    <button class="drawer-link active" data-page="store"><span class="nav-symbol">▣</span><span><b>Store</b><small>Your creations and prompt history</small></span></button>
+    <div class="drawer-note">Your generated images and prompts are saved on this device.</div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main>
+    <section class="page active" id="homePage" aria-labelledby="mainTitle">
+      <div class="intro">
+        <div class="eyebrow">YOUR CREATIVE SPACE</div>
+        <h1 id="mainTitle">Imagine it.<br><span>Create it.</span></h1>
+        <p>Turn your words into images.</p>
+      </div>
+      <section class="prompt-card" aria-label="Image prompt">
+        <label for="promptInput">Describe your image</label>
+        <textarea id="promptInput" maxlength="2000" placeholder="A quiet village beside a river at golden sunset, cinematic lighting..."></textarea>
+        <div class="prompt-meta"><span>Be clear and descriptive</span><span id="charCount">0 / 2000</span></div>
+        <button class="generate-btn" id="generateButton"><span class="sparkle">✳</span> Generate</button>
+        <p class="notice" id="generateNotice" role="status" aria-live="polite">SOUNDORA's own image model is being prepared. Image generation will be enabled after the model is built and connected.</p>
+      </section>
+      <section class="result-section" aria-label="Generated image">
+        <div class="result-heading"><h2>Preview</h2><span>YOUR CANVAS</span></div>
+        <div class="empty-canvas" id="previewCanvas">
+          <div class="canvas-mark">S</div>
+          <strong>Your image will appear here</strong>
+          <p>Write a prompt above to get started.</p>
+        </div>
+      </section>
     </section>
 
-    <section class="studio-card" aria-label="Voice studio">
-      <div class="section-heading"><div><span class="step">01 / CHOOSE YOUR STYLE</span><h2>আপনার ভয়েস বেছে নিন</h2></div><span class="live-tag"><i></i> STUDIO READY</span></div>
-      <div class="category-tabs" role="tablist" aria-label="Voice category">
-        <button class="category-tab active" data-category="human" role="tab" aria-selected="true"><span class="tab-icon">♙</span><span><b>Human Voice</b><small>মানুষের কণ্ঠ</small></span></button>
-        <button class="category-tab" data-category="cartoon" role="tab" aria-selected="false"><span class="tab-icon">☻</span><span><b>Cartoon Voice</b><small>কার্টুনের কণ্ঠ</small></span></button>
-      </div>
-      <div class="voice-heading"><span class="step">02 / YOUR SELECTED VOICE</span><span class="voice-count" id="voiceCount">১টি ভয়েস</span></div>
-      <div class="voice-grid" id="voiceGrid"></div>
-      <div class="divider"></div>
-      <div class="section-heading text-heading"><div><span class="step">03 / YOUR SCRIPT</span><h2>আপনার লেখা দিন</h2></div><span class="char-count" id="charCount">০ / ১,০০০</span></div>
-      <label class="sr-only" for="scriptText">আপনার লেখা</label>
-      <textarea id="scriptText" maxlength="1000" placeholder="এখানে আপনার লেখা লিখুন...&#10;উদাহরণ: সবাইকে SOUNDORA-তে স্বাগতম!"></textarea>
-      <div class="editor-footer"><span>বাংলা ও English—দুই ভাষাতেই লিখতে পারেন</span><button id="clearText" class="text-button">মুছে ফেলুন</button></div>
-      <div class="settings-row">
-        <label class="setting"><span>গতি <b id="rateValue">1.0x</b></span><input id="rate" type="range" min="0.6" max="1.5" step="0.1" value="1"></label>
-        <label class="setting"><span>পিচ <b id="pitchValue">1.0</b></span><input id="pitch" type="range" min="0.5" max="1.5" step="0.1" value="1"></label>
-      </div>
-      <div class="action-row"><button class="generate-button" id="speakButton"><span>▶</span> ভয়েস জেনারেট / শুনুন</button><button class="stop-button" id="stopButton" disabled>■ থামান</button></div>
-      <p class="engine-note" id="engineNote">আপনার ডিভাইসের উপলভ্য ব্রাউজার ভয়েস ব্যবহার হবে। ভয়েসের ধরন ও ভাষা ডিভাইসভেদে ভিন্ন হতে পারে।</p>
-      <div class="message" id="message" role="status" aria-live="polite"></div>
+    <section class="page" id="storePage" aria-labelledby="storeTitle">
+      <div class="page-heading"><div class="eyebrow">YOUR PERSONAL LIBRARY</div><h1 id="storeTitle">Store</h1><p>Your prompts and creations in one place.</p></div>
+      <div class="store-tabs"><button class="store-tab active" data-storetab="images">Gallery</button><button class="store-tab" data-storetab="history">History</button></div>
+      <div class="store-content" id="galleryList"><div class="empty-state"><div class="empty-icon">▧</div><strong>No images yet</strong><p>Your generated images will be collected here.</p></div></div>
+      <div class="store-content hidden" id="historyList"><div class="empty-state"><div class="empty-icon">◷</div><strong>No history yet</strong><p>Your prompts will appear here after you use Generate.</p></div></div>
     </section>
-    <footer><a class="footer-brand" href="#">SOUNDORA</a><span>Make every word sound special.</span><span>© 2026 SOUNDORA</span></footer>
+
+    <section class="page" id="settingsPage" aria-labelledby="settingsTitle">
+      <div class="page-heading"><div class="eyebrow">SOUNDORA</div><h1 id="settingsTitle">Settings</h1><p>App information, rules and privacy.</p></div>
+      <article class="settings-card"><div class="settings-icon">◎</div><div><h2>About SOUNDORA</h2><p>SOUNDORA is being built as an independent text-to-image creative app. Our first goal is to develop and train our own image model step by step.</p></div></article>
+      <article class="settings-card"><div class="settings-icon">⌘</div><div><h2>App rules</h2><p>Use clear prompts. Do not request illegal, abusive or harmful content. Respect other people's privacy and rights.</p></div></article>
+      <article class="settings-card"><div class="settings-icon">◈</div><div><h2>Privacy</h2><p>Your saved prompt history is stored locally in this browser on this device. Clearing browser site data may remove it.</p></div></article>
+      <article class="settings-card"><div class="settings-icon">✳</div><div><h2>Model status</h2><p class="status-line"><span class="status-dot"></span> Own image model: in development</p><p>Image generation will become active after our model is trained and connected.</p></div></article>
+      <div class="version">SOUNDORA · VERSION 1.0 · TEXT TO IMAGE</div>
+    </section>
   </main>
-  <script src="script.js"></script>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button class="nav-btn active" data-page="home" aria-current="page"><span class="nav-icon">⌂</span><span>Home</span></button>
+    <button class="nav-btn" data-page="settings"><span class="nav-icon">⚙</span><span>Settings</span></button>
+  </nav>
+</div>
+<script src="script.js"></script>
 </body>
 </html>
