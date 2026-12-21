@@ -1,4 +1,4 @@
-# Initial dataset validation and later model research
+# Initial dataset validation and model research
 Pillow>=10.0
 numpy>=1.26
 tqdm>=4.66
