@@ -1,0 +1,19 @@
+# Private training data
+dataset/train/*
+dataset/validation/*
+!dataset/README.md
+
+# Model artifacts and logs
+checkpoints/
+outputs/
+runs/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
