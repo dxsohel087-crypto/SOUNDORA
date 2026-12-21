@@ -1,0 +1,7 @@
+# Initial dataset validation and later model research
+Pillow>=10.0
+numpy>=1.26
+tqdm>=4.66
+PyYAML>=6.0
+# Install a PyTorch build suited to the training machine separately:
+# https://pytorch.org/get-started/locally/
