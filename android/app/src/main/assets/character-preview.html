@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#090d16">
+<title>SOUNDORA — Hero Character Preview</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090d16;color:#fff;font-family:Arial,sans-serif}
+#stage{position:fixed;inset:0}canvas{display:block;width:100%;height:100%}
+.hud{position:fixed;left:0;right:0;top:0;padding:20px 18px;pointer-events:none;background:linear-gradient(#090d16dd,transparent)}
+.brand{font-size:12px;letter-spacing:4px;font-weight:800;color:#dce7ff}.brand span{color:#7e9cff}
+h1{font-size:22px;margin:14px 0 4px;letter-spacing:.2px}.sub{font-size:12px;color:#9aa8c4}
+.bottom{position:fixed;bottom:0;left:0;right:0;padding:18px;background:linear-gradient(transparent,#090d16ee);display:flex;justify-content:center;gap:10px}
+button{border:1px solid #34415d;background:#151f33;color:#fff;border-radius:24px;padding:11px 18px;font-weight:700}
+button.active{background:#dce7ff;color:#101827;border-color:#dce7ff}
+.note{position:fixed;bottom:72px;left:16px;right:16px;text-align:center;color:#8d9ab3;font-size:10px;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div class="hud"><div class="brand">SOUND<span>ORA</span> / CHARACTER LAB</div><h1>Hero 01 — The Wanderer</h1><div class="sub">Procedural 3D character concept · silent preview</div></div>
+<div class="note">Prototype character model — final face, clothing detail and animation rig will be refined.</div>
+<div class="bottom"><button id="turn" class="active">Rotate</button><button id="pose">Action Pose</button></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const root=document.querySelector('#stage');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x090d16);scene.fog=new THREE.Fog(0x090d16,8,22);
+const camera=new THREE.PerspectiveCamera(35,innerWidth/innerHeight,.1,100);camera.position.set(4.2,2.7,7.5);camera.lookAt(0,1.45,0);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;root.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xb9d4ff,0x17121a,2));
+const key=new THREE.DirectionalLight(0xffe4c2,3.1);key.position.set(4,7,5);key.castShadow=true;scene.add(key);
+const rim=new THREE.PointLight(0x416fff,22,12);rim.position.set(-3,3,1);scene.add(rim);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(7,64),new THREE.MeshStandardMaterial({color:0x111a2b,roughness:.86}));floor.rotation.x=-Math.PI/2;floor.position.y=-.04;floor.receiveShadow=true;scene.add(floor);
+const grid=new THREE.GridHelper(12,24,0x293b60,0x17243c);grid.position.y=-.025;scene.add(grid);
+const hero=new THREE.Group();scene.add(hero);
+const mat=(color,roughness=.7,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+const skin=mat(0xb87955),jacket=mat(0x111722,.82),pants=mat(0x202a3a),boots=mat(0x090d14),hair=mat(0x17110e),gold=mat(0xb88b45,.35,.55);
+function capsule(parent,r,len,material,pos){const m=new THREE.Mesh(new THREE.CapsuleGeometry(r,len,5,10),material);m.position.set(...pos);m.castShadow=true;parent.add(m);return m}
+function sphere(parent,scale,material,pos){const m=new THREE.Mesh(new THREE.SphereGeometry(1,24,18),material);m.scale.set(...scale);m.position.set(...pos);m.castShadow=true;parent.add(m);return m}
+const torso=new THREE.Group();torso.position.y=1.42;hero.add(torso);
+const chest=new THREE.Mesh(new THREE.BoxGeometry(.78,.88,.38),jacket);chest.position.y=.05;chest.castShadow=true;torso.add(chest);
+const collar=new THREE.Mesh(new THREE.BoxGeometry(.34,.18,.4),mat(0x202b3b));collar.position.set(0,.48,0);torso.add(collar);
+const head=new THREE.Group();head.position.set(0,.72,0);torso.add(head);
+sphere(head,[.25,.31,.23],skin,[0,0,0]);
+sphere(head,[.26,.15,.245],hair,[0,.2,-.015]);
+sphere(head,[.255,.13,.21],hair,[0,.28,-.04]);
+const earL=sphere(head,[.055,.085,.045],skin,[-.25,0,0]),earR=sphere(head,[.055,.085,.045],skin,[.25,0,0]);
+sphere(head,[.045,.025,.025],mat(0x1c1714),[-.095,.035,.2]);sphere(head,[.045,.025,.025],mat(0x1c1714),[.095,.035,.2]);
+const armL=new THREE.Group();armL.position.set(-.49,.34,0);torso.add(armL);capsule(armL,.115,.48,jacket,[0,-.25,0]);capsule(armL,.09,.4,skin,[0,-.69,.015]);sphere(armL,[.105,.12,.09],skin,[0,-.94,.02]);
+const armR=new THREE.Group();armR.position.set(.49,.34,0);torso.add(armR);capsule(armR,.115,.48,jacket,[0,-.25,0]);capsule(armR,.09,.4,skin,[0,-.69,.015]);sphere(armR,[.105,.12,.09],skin,[0,-.94,.02]);
+const legL=new THREE.Group();legL.position.set(-.22,1.02,0);hero.add(legL);capsule(legL,.15,.55,pants,[0,-.34,0]);capsule(legL,.105,.48,pants,[0,-.83,.015]);sphere(legL,[.15,.11,.28],boots,[0,-1.13,.09]);
+const legR=new THREE.Group();legR.position.set(.22,1.02,0);hero.add(legR);capsule(legR,.15,.55,pants,[0,-.34,0]);capsule(legR,.105,.48,pants,[0,-.83,.015]);sphere(legR,[.15,.11,.28],boots,[0,-1.13,.09]);
+const belt=new THREE.Mesh(new THREE.BoxGeometry(.73,.09,.4),mat(0x090d14));belt.position.y=1.02;hero.add(belt);
+const buckle=new THREE.Mesh(new THREE.BoxGeometry(.13,.1,.035),gold);buckle.position.set(0,1.02,.215);hero.add(buckle);
+let rotating=true,action=false;document.querySelector('#turn').onclick=()=>{rotating=!rotating;document.querySelector('#turn').classList.toggle('active',rotating)};
+document.querySelector('#pose').onclick=()=>{action=!action;document.querySelector('#pose').classList.toggle('active',action)};
+const clock=new THREE.Clock();
+function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();if(rotating)hero.rotation.y=Math.sin(t*.35)*.55;if(action){armR.rotation.z=-.9+Math.sin(t*2)*.08;armL.rotation.z=.45;torso.rotation.x=-.08}else{armR.rotation.z=-.08;armL.rotation.z=.08;torso.rotation.x=0}hero.position.y=Math.sin(t*1.5)*.018;renderer.render(scene,camera)}
+animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+</script>
+</body></html>
