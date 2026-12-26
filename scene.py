@@ -157,11 +157,8 @@ nodes=fogmat.node_tree.nodes; nodes.clear();out=nodes.new("ShaderNodeOutputMater
 bpy.ops.mesh.primitive_cube_add(size=1,location=(0,3,3));fog=bpy.context.object;fog.name="Atmosphere";fog.dimensions=(13,19,6);bpy.ops.object.transform_apply(location=False,rotation=False,scale=True);fog.data.materials.append(fogmat);fog.display_type="WIRE"
 # Fine cinematic grain via compositor
 # Blender 5 compositor API is optional; skip compositor for broad version compatibility.
-# smooth animation curves
-for ob in bpy.data.objects:
- if ob.animation_data and ob.animation_data.action:
-  for fc in ob.animation_data.action.fcurves:
-   for k in fc.keyframe_points:k.interpolation="BEZIER"
+# Keep Blender-version compatibility: preserve default keyframe interpolation.
+# Blender 5 changed the Action/F-Curve API, so avoid accessing action.fcurves here.
 s.frame_set(1)
 os.makedirs(os.path.dirname(OUT) or ".",exist_ok=True)
 print("Rendering 12-second PNG frame sequence:",FRAME_PATTERN)
