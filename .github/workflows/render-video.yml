@@ -1,0 +1,49 @@
+name: Render ACTION CINEMA video
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Install Blender and FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender ffmpeg
+          blender --version
+          ffmpeg -version | head -n 1
+
+      - name: Prepare output folder
+        run: mkdir -p output
+
+      - name: Render 3D action scene
+        env:
+          ACTION_CINEMA_OUT: output/action_cinema_silent.mp4
+          ACTION_CINEMA_RES_PERCENT: "67"
+        run: blender --background --python scene.py
+
+      - name: Create cinematic sound
+        run: python3 render_audio.py
+
+      - name: Combine video and audio
+        run: |
+          ffmpeg -y -i output/action_cinema_silent.mp4 -i output/cinematic_audio.wav \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -shortest \
+            output/THE_HERO_RESCUE_12s.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 output/THE_HERO_RESCUE_12s.mp4
+
+      - name: Upload MP4 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ACTION-CINEMA-MP4
+          path: output/THE_HERO_RESCUE_12s.mp4
+          if-no-files-found: error
+          retention-days: 7
