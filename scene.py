@@ -9,7 +9,7 @@ END=288
 bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
 s=bpy.context.scene
 s.render.engine="BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items.keys() else "BLENDER_EEVEE"
-s.render.resolution_x=1080; s.render.resolution_y=1920; s.render.resolution_percentage=100
+s.render.resolution_x=1080; s.render.resolution_y=1920; s.render.resolution_percentage=int(os.environ.get("ACTION_CINEMA_RES_PERCENT","100"))
 s.render.fps=FPS; s.frame_start=1; s.frame_end=END
 s.render.image_settings.file_format="FFMPEG"; s.render.ffmpeg.format="MPEG4"; s.render.ffmpeg.codec="H264"; s.render.ffmpeg.constant_rate_factor="HIGH"; s.render.filepath=OUT
 s.render.image_settings.color_mode="RGB"
