@@ -1,8 +1,8 @@
-name: Deploy SOUNDORA to GitHub Pages
+name: Deploy ACTION CINEMA to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [action-cinema]
   workflow_dispatch:
 
 permissions:
