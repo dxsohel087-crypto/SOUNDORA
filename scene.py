@@ -2,7 +2,8 @@ import bpy, math, os
 from mathutils import Vector
 from math import sin, cos, pi
 
-OUT=os.environ.get("ACTION_CINEMA_OUT","/content/action_cinema_silent.mp4")
+OUT=os.environ.get("ACTION_CINEMA_OUT","output/action_cinema_silent.mp4")
+FRAME_PATTERN=os.environ.get("ACTION_CINEMA_FRAMES","output/frames/frame_")
 FPS=24
 END=288
 # Reset
@@ -11,8 +12,7 @@ s=bpy.context.scene
 s.render.engine="BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items.keys() else "BLENDER_EEVEE"
 s.render.resolution_x=1080; s.render.resolution_y=1920; s.render.resolution_percentage=int(os.environ.get("ACTION_CINEMA_RES_PERCENT","100"))
 s.render.fps=FPS; s.frame_start=1; s.frame_end=END
-s.render.image_settings.file_format="FFMPEG"; s.render.ffmpeg.format="MPEG4"; s.render.ffmpeg.codec="H264"; s.render.ffmpeg.constant_rate_factor="HIGH"; s.render.filepath=OUT
-s.render.image_settings.color_mode="RGB"
+s.render.image_settings.file_format="PNG"; s.render.image_settings.color_mode="RGB"; s.render.image_settings.color_depth="8"; s.render.filepath=FRAME_PATTERN
 s.world.color=(.008,.012,.022)
 # Support both newer and older Blender releases.
 available_transforms = {item.name for item in s.view_settings.bl_rna.properties["view_transform"].enum_items}
@@ -164,6 +164,6 @@ for ob in bpy.data.objects:
    for k in fc.keyframe_points:k.interpolation="BEZIER"
 s.frame_set(1)
 os.makedirs(os.path.dirname(OUT) or ".",exist_ok=True)
-print("Rendering 12-second cinematic sequence:",OUT)
+print("Rendering 12-second PNG frame sequence:",FRAME_PATTERN)
 bpy.ops.render.render(animation=True)
-print("VIDEO_RENDER_COMPLETE",OUT)
+print("VIDEO_FRAMES_RENDER_COMPLETE",FRAME_PATTERN)
