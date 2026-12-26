@@ -14,8 +14,13 @@ s.render.fps=FPS; s.frame_start=1; s.frame_end=END
 s.render.image_settings.file_format="FFMPEG"; s.render.ffmpeg.format="MPEG4"; s.render.ffmpeg.codec="H264"; s.render.ffmpeg.constant_rate_factor="HIGH"; s.render.filepath=OUT
 s.render.image_settings.color_mode="RGB"
 s.world.color=(.008,.012,.022)
-s.view_settings.view_transform="AgX"
-s.view_settings.look="AgX - Medium High Contrast"
+# Support both newer and older Blender releases.
+available_transforms = {item.name for item in s.view_settings.bl_rna.properties["view_transform"].enum_items}
+s.view_settings.view_transform = "AgX" if "AgX" in available_transforms else "Filmic"
+available_looks = {item.name for item in s.view_settings.bl_rna.properties["look"].enum_items}
+preferred_look = "AgX - Medium High Contrast" if "AgX - Medium High Contrast" in available_looks else "Medium High Contrast"
+if preferred_look in available_looks:
+ s.view_settings.look = preferred_look
 s.camera=None
 def material(n,c,metal=0,rough=.4):
  m=bpy.data.materials.new(n); m.diffuse_color=(*c,1); m.use_nodes=True
