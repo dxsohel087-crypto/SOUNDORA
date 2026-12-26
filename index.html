@@ -1,77 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="bn">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
-<meta name="description" content="SOUNDORA — Create images from your imagination.">
-<title>SOUNDORA — Text to Image</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#080d18">
+<title>ACTION CINEMA — 3D Film Renderer</title>
+<style>
+:root{color-scheme:dark;--bg:#080d18;--panel:#111a2b;--line:#25334a;--muted:#9baac0;--white:#f4f7ff;--accent:#a78bfa;--cyan:#67e8f9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#24345b 0,#080d18 58%);color:var(--white);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+main{width:min(100% - 28px,680px);margin:auto;padding:26px 0 42px}.top{display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;letter-spacing:2px;font-size:13px;color:var(--cyan)}.pill{font-size:10px;color:#c4b5fd;border:1px solid #51417c;border-radius:99px;padding:7px 10px}
+.hero{text-align:center;padding:48px 8px 28px}.orb{width:74px;height:74px;margin:0 auto 18px;border-radius:24px;background:linear-gradient(135deg,#7c3aed,#06b6d4);display:grid;place-items:center;font-size:32px;box-shadow:0 12px 50px #5b21b655}.eyebrow{font-size:10px;letter-spacing:3px;color:var(--cyan);font-weight:800}.hero h1{font-size:clamp(35px,10vw,56px);line-height:1;margin:13px 0 12px;letter-spacing:-2px}.hero h1 span{color:var(--accent)}.hero p{color:var(--muted);font-size:13px;line-height:1.7;max-width:440px;margin:auto}
+.panel{background:linear-gradient(160deg,#151f33,#0e1625);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 18px 60px #0005}.scene{display:flex;gap:14px;align-items:center;padding:4px 0 18px}.poster{width:86px;aspect-ratio:9/16;border-radius:12px;flex:none;background:linear-gradient(160deg,#101c35 0%,#283451 42%,#f59e0b 100%);position:relative;overflow:hidden}.poster:before{content:"";position:absolute;width:29px;height:29px;border-radius:50%;background:#d6a17d;left:29px;top:25px;box-shadow:0 39px 0 13px #101827}.poster:after{content:"";position:absolute;left:18px;right:18px;bottom:10px;height:44px;background:#0d1422;clip-path:polygon(25% 0,75% 0,100% 100%,0 100%)}.scene h2{font-size:16px;margin:0 0 7px}.scene p{font-size:11px;line-height:1.6;color:var(--muted);margin:0}.specs{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 18px}.specs span{border:1px solid #2c3b54;border-radius:7px;padding:6px 8px;color:#c5d1e5;font-size:10px}
+.render{display:flex;justify-content:center;align-items:center;width:100%;min-height:54px;border:0;border-radius:13px;background:linear-gradient(100deg,#7c3aed,#2563eb);color:white;text-decoration:none;font-weight:800;font-size:15px;box-shadow:0 9px 28px #4c1d9555}.render:active{transform:scale(.99)}.hint{text-align:center;color:var(--muted);font-size:10px;line-height:1.6;margin:11px 2px 0}
+.steps{margin-top:18px;border:1px solid var(--line);border-radius:17px;padding:18px;background:#0d1524}.steps h3{font-size:13px;margin:0 0 12px}.step{display:flex;gap:11px;margin:12px 0;color:#c5d1e5;font-size:11px;line-height:1.6}.num{width:22px;height:22px;border-radius:8px;background:#253253;color:#c4b5fd;display:grid;place-items:center;flex:none;font-weight:800}
+.links{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:20px}.links a{color:var(--cyan);font-size:11px;text-decoration:none}.footer{text-align:center;color:#65748d;font-size:10px;margin-top:30px}
+</style>
 </head>
 <body>
-<div class="app-shell">
-  <header class="topbar">
-    <button class="icon-btn menu-trigger" id="menuButton" aria-label="Open Store menu" aria-expanded="false"><span></span><span></span><span></span></button>
-    <a class="brand" href="#" id="brandHome" aria-label="SOUNDORA Home">SOUND<span>ORA</span></a>
-    <div class="top-spacer"></div>
-  </header>
-
-  <aside class="drawer" id="drawer" aria-hidden="true">
-    <div class="drawer-head"><strong>SOUNDORA</strong><button class="icon-btn close-btn" id="closeDrawer" aria-label="Close menu">×</button></div>
-    <button class="drawer-link active" data-page="store"><span class="nav-symbol">▣</span><span><b>Store</b><small>Your creations and prompt history</small></span></button>
-    <div class="drawer-note">Your generated images and prompts are saved on this device.</div>
-  </aside>
-  <div class="scrim" id="scrim"></div>
-
-  <main>
-    <section class="page active" id="homePage" aria-labelledby="mainTitle">
-      <div class="intro">
-        <div class="eyebrow">YOUR CREATIVE SPACE</div>
-        <h1 id="mainTitle">Imagine it.<br><span>Create it.</span></h1>
-        <p>Turn your words into images.</p>
-      </div>
-      <section class="prompt-card" aria-label="Image prompt">
-        <label for="promptInput">Describe your image</label>
-        <textarea id="promptInput" maxlength="2000" placeholder="A quiet village beside a river at golden sunset, cinematic lighting..."></textarea>
-        <div class="prompt-meta"><span>Be clear and descriptive</span><span id="charCount">0 / 2000</span></div>
-        <button class="generate-btn" id="generateButton"><span class="sparkle">✳</span> Generate</button>
-        <p class="notice" id="generateNotice" role="status" aria-live="polite">SOUNDORA's own image model is being prepared. Image generation will be enabled after the model is built and connected.</p>
-      </section>
-      <section class="result-section" aria-label="Generated image">
-        <div class="result-heading"><h2>Preview</h2><button class="download-btn" id="downloadButton" type="button" hidden>↓ Download</button></div>
-        <div class="empty-canvas" id="previewCanvas">
-          <div class="canvas-mark">S</div>
-          <strong>Your image will appear here</strong>
-          <p>Write a prompt above to get started.</p>
-        </div>
-      </section>
-    </section>
-
-    <section class="page" id="storePage" aria-labelledby="storeTitle">
-      <div class="page-heading"><div class="eyebrow">YOUR PERSONAL LIBRARY</div><h1 id="storeTitle">Store</h1><p>Your prompts and creations in one place.</p></div>
-      <div class="store-tabs"><button class="store-tab active" data-storetab="images">Gallery</button><button class="store-tab" data-storetab="history">History</button></div>
-      <div class="store-content" id="galleryList"><div class="empty-state"><div class="empty-icon">▧</div><strong>No images yet</strong><p>Your generated images will be collected here.</p></div></div>
-      <div class="store-content hidden" id="historyList"><div class="empty-state"><div class="empty-icon">◷</div><strong>No history yet</strong><p>Your prompts will appear here after you use Generate.</p></div></div>
-    </section>
-
-    <section class="page" id="settingsPage" aria-labelledby="settingsTitle">
-      <div class="page-heading"><div class="eyebrow">SOUNDORA</div><h1 id="settingsTitle">Settings</h1><p>App information, rules and privacy.</p></div>
-      <article class="settings-card"><div class="settings-icon">◎</div><div><h2>About SOUNDORA</h2><p>SOUNDORA is being built as an independent text-to-image creative app. Our first goal is to develop and train our own image model step by step.</p></div></article>
-      <article class="settings-card"><div class="settings-icon">⌘</div><div><h2>App rules</h2><p>Use clear prompts. Do not request illegal, abusive or harmful content. Respect other people's privacy and rights.</p></div></article>
-      <article class="settings-card"><div class="settings-icon">◈</div><div><h2>Privacy</h2><p>Your saved prompt history is stored locally in this browser on this device. Clearing browser site data may remove it.</p></div></article>
-      <article class="settings-card"><div class="settings-icon">✳</div><div><h2>Model status</h2><p class="status-line"><span class="status-dot"></span> Own image model: in development</p><p>Image generation will become active after our model is trained and connected.</p></div></article>
-      <div class="version">SOUNDORA · VERSION 1.0 · TEXT TO IMAGE</div>
-    </section>
-  </main>
-
-  <nav class="bottom-nav" aria-label="Main navigation">
-    <button class="nav-btn active" data-page="home" aria-current="page"><span class="nav-icon">⌂</span><span>Home</span></button>
-    <button class="nav-btn" data-page="settings"><span class="nav-icon">⚙</span><span>Settings</span></button>
-  </nav>
-</div>
-<script src="script.js"></script>
+<main>
+  <div class="top"><div class="brand">◆ ACTION CINEMA</div><div class="pill">3D FILM STUDIO</div></div>
+  <section class="hero">
+    <div class="orb">🎬</div><div class="eyebrow">CREATE YOUR ACTION STORY</div>
+    <h1>THE HERO <span>RESCUE</span></h1>
+    <p>একটি ১২ সেকেন্ডের সিনেমাটিক 3D অ্যাকশন দৃশ্য। Blender রেন্ডার, ক্যামেরা মুভমেন্ট এবং অ্যাকশন সাউন্ডসহ MP4।</p>
+  </section>
+  <section class="panel">
+    <div class="scene">
+      <div class="poster" aria-hidden="true"></div>
+      <div><h2>Warehouse Rescue</h2><p>নায়ক গুদামে প্রবেশ করে দুই আক্রমণকারীর মুখোমুখি হয়। সিনেমাটিক লাইটিং ও ক্যামেরা মুভমেন্ট।</p></div>
+    </div>
+    <div class="specs"><span>12 seconds</span><span>9:16 vertical</span><span>24 FPS</span><span>Sound FX</span><span>MP4</span></div>
+    <a class="render" href="https://github.com/dxsohel087-crypto/SOUNDORA/actions/workflows/render-video.yml" target="_blank" rel="noopener">▶ OPEN RENDER CONSOLE</a>
+    <p class="hint">চাপ দিলে GitHub-এর Render পেজ খুলবে। সেখানে “Run workflow” চাপলেই রেন্ডার শুরু হবে।</p>
+  </section>
+  <section class="steps">
+    <h3>ভিডিও তৈরি করার নিয়ম</h3>
+    <div class="step"><span class="num">1</span><span>উপরের <b>OPEN RENDER CONSOLE</b> চাপুন।</span></div>
+    <div class="step"><span class="num">2</span><span>GitHub পেজে <b>Run workflow</b> বাটন চাপুন এবং আবার নিশ্চিত করুন।</span></div>
+    <div class="step"><span class="num">3</span><span>রেন্ডার শেষ হলে সবুজ <b>Success</b> দেখাবে। রানটি খুলে নিচে <b>Artifacts → ACTION-CINEMA-MP4</b> চাপুন।</span></div>
+  </section>
+  <div class="links"><a href="https://github.com/dxsohel087-crypto/SOUNDORA/actions" target="_blank" rel="noopener">Render History</a><a href="https://github.com/dxsohel087-crypto/SOUNDORA" target="_blank" rel="noopener">Project Source</a></div>
+  <div class="footer">ACTION CINEMA · BUILT FOR MOBILE · FREE PUBLIC RUNNER</div>
+</main>
 </body>
 </html>
