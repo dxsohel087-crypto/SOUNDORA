@@ -132,7 +132,8 @@ for f,loc in [(1,(1.55,2.6,0)),(100,(1.55,2.6,0)),(145,(1.15,2.1,0)),(180,(2.6,1
 for f,a in [(1,0),(125,0),(160,.5),(210,1.0),(288,1.0)]:v2.rotation_euler.z=a;v2.keyframe_insert(data_path="rotation_euler",index=2,frame=f)
 # Camera with cinematic reframing and depth of field
 bpy.ops.object.camera_add(location=(0,-10,2.6)); cam=bpy.context.object; cam.name="CINEMATIC_CAMERA"; s.camera=cam
-cam.data.lens=52; cam.data.dof.use_dof=True; cam.data.dof.focus_object=hero; cam.data.dof.aperture_fstop=2.8
+cam.data.lens=52; cam.data.dof.use_dof=True; cam.data.dof.aperture_fstop=4.0
+focus=bpy.data.objects.new("Hero face focus",None); s.collection.objects.link(focus); focus.parent=hero; focus.location=(0,0,2.2); cam.data.dof.focus_object=focus
 for f,loc,target,lens in [(1,(0,-10,2.8),(0,5.4,1.4),48),(55,(0,-7.6,2.6),(0,3.9,1.4),52),(90,(-1.8,-6.3,2.2),(0,2.6,1.4),58),(122,(-2.5,-5.7,2.4),(0,2.4,1.5),62),(170,(1.6,-6.5,2.5),(.2,2.2,1.3),54),(235,(.8,-5.8,2.5),(.2,2.2,1.4),58),(288,(.8,-5.8,2.5),(.2,2.2,1.4),58)]:
  cam.location=loc; cam.keyframe_insert(data_path="location",frame=f); cam.data.lens=lens; cam.data.keyframe_insert(data_path="lens",frame=f)
  # target via quaternion
