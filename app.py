@@ -70,14 +70,23 @@ def render_movie(progress=gr.Progress()):
     cmd = ["blender", "-b", "--python", str(SCENE)]
     try:
         progress(0.08, desc="Rendering 3D frames with Blender (this may take time on free CPU)")
-        result = subprocess.run(
+        process = subprocess.Popen(
             cmd, cwd=str(ROOT), env=env, text=True,
             stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-            timeout=60 * 60
+            bufsize=1
         )
-        if result.returncode != 0 or not silent.exists():
-            tail = (result.stdout or "")[-5000:]
-            raise RuntimeError("Blender render failed. Log:\n" + tail)
+        log_tail = []
+        for line in process.stdout:
+            log_tail.append(line.rstrip())
+            if len(log_tail) > 80:
+                log_tail.pop(0)
+            match = re.search(r"Fra:\\s*(\\d+)", line)
+            if match:
+                frame = min(288, int(match.group(1)))
+                progress(0.08 + 0.78 * frame / 288, desc=f"Rendering frame {frame}/288")
+        return_code = process.wait(timeout=60 * 60)
+        if return_code != 0 or not silent.exists():
+            raise RuntimeError("Blender render failed. Log:\\n" + "\\n".join(log_tail[-45:]))
         progress(0.88, desc="Creating cinematic soundtrack")
         make_soundtrack(soundtrack)
         progress(0.94, desc="Combining video and sound")
