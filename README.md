@@ -1,29 +1,20 @@
----
-title: Action Cinema Renderer
-emoji: 🎬
-colorFrom: purple
-colorTo: gray
-sdk: docker
-app_port: 7860
-pinned: false
----
-
 # ACTION CINEMA
 
-A mobile-friendly 3D action short-film renderer powered by Blender.
+A mobile-friendly 3D action short-film project powered by Blender and GitHub Actions.
 
-## Current demo
-- One-click render for a 12-second vertical action sequence.
-- Blender renders the 3D scene.
-- FFmpeg combines the rendered MP4 with a generated cinematic sound bed.
-- Preview and MP4 download are provided in the interface.
+## Render a video
+1. Open the [Render workflow](../../actions/workflows/render-video.yml).
+2. Press **Run workflow**.
+3. Wait for the workflow to finish.
+4. Open the successful run and download **ACTION-CINEMA-MP4** under Artifacts.
 
-## Important limitations
-- The current characters are procedural 3D models, not photorealistic scanned humans.
-- Free CPU Space hardware may render slowly or hit runtime/resource limits.
-- The first Space launch must build the Docker image and may take several minutes.
+The workflow uses GitHub-hosted standard runners. Standard runners are free for public repositories. Renders may take time.
 
-## Run locally
-Install Blender and FFmpeg, then run:
-`pip install -r requirements.txt`
-`python app.py`
+## Current scene
+- 12-second vertical (9:16) action sequence.
+- Blender procedural 3D characters and warehouse scene.
+- FFmpeg combines the rendered MP4 with generated cinematic sound effects.
+- Current characters are procedural 3D models, not photorealistic scanned humans.
+
+## Project UI
+The GitHub Pages interface links to the Render workflow. GitHub requires the user to confirm **Run workflow** on its Actions page; the webpage does not contain a private GitHub token.
